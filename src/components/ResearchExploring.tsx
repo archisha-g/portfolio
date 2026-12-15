@@ -29,6 +29,16 @@ const ResearchEntryCard: React.FC<{ entry: ResearchEntry }> = ({ entry }) => {
           <span className="research-entry-venue font-mono">
             {isPaper ? '📄' : '🧪'} {entry.venue}
           </span>
+          {entry.link && (
+            <a
+              className="research-entry-link font-mono"
+              href={entry.link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {entry.link.label} ↗
+            </a>
+          )}
         </div>
 
         <div className="research-entry-abstract-wrap">
