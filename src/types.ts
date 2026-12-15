@@ -75,4 +75,5 @@ export interface ResearchEntry {
   abstract: string;
   keyFindings: string[];
   tags: string[];
+  link?: { label: string; url: string };
 }

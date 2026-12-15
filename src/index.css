@@ -3246,3 +3246,18 @@ button {
     padding: 1.25rem 1.25rem;
   }
 }
+
+.research-entry-link {
+  display: block;
+  width: fit-content;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.85;
+}
+.research-entry-link:hover {
+  opacity: 1;
+}
