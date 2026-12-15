@@ -11,7 +11,7 @@ I've worked across frontend, full-stack, and mobile development, and have led th
 
 My work spans compiler design, NLP, cybersecurity, computer vision, and AI-powered applications. Lately most of it is AI evaluation and security: I've published two independent, pre-registered studies on what makes language models believe or obey the text they read, one of them a prompt-injection pilot in which a small model obeyed 160 of 160 injected instructions.
 
-I've also won multiple national hackathons, have a first-author paper accepted at IEEE ICAITPR 2026, had a documentation pull request merged into Canonical's Chisel docs, and maintain an open source disk-compression tool published on Ubuntu's Snap Store.
+I've also won multiple national hackathons, have a first-author paper accepted (not presented) at IEEE ICAITPR 2026, had a documentation pull request merged into Canonical's Chisel docs, and maintain an open source disk-compression tool published on Ubuntu's Snap Store.
 
 I enjoy solving complex technical problems and building practical, scalable solutions that combine strong engineering fundamentals with AI.`,
   status: {
@@ -488,11 +488,11 @@ export const RESEARCH_ENTRIES_DATA: ResearchEntry[] = [
     id: 'ieee-icaitpr-2026',
     title: 'Stage-Level Latency Decomposition of a Tactical Intelligence Pipeline with Hosted Vision Language Inference',
     subtitle:
-      'IEEE ICAITPR 2026 (Accepted, paper ID 258)',
+      'IEEE ICAITPR 2026 (Accepted, not presented; paper ID 258)',
     type: 'PAPER',
     venue: 'IEEE International Conference on AI, Technology, Policy and Research 2026',
     venueShort: 'IEEE ICAITPR 2026',
-    status: 'ACCEPTED',
+    status: 'ACCEPTED, NOT PRESENTED',
     year: '2026',
     abstract:
       'Transport latency has been a traditional way of assessing performance of tactical monitoring systems, and persistent bi-directional transport links have usually been preferred as a result. This work argues that transport latency is not the main metric for responsiveness once a machine vision pipeline has been integrated into the perception-to-decision chain. A three-level tactical intelligence architecture is proposed with frames captured by field agents, classification of weapons and crowds using a hosted vision language model, and broadcasting alerts via WebSocket connection to web-based command dashboards. During 7 observed cycles, the median cycle duration was 10,942 ms (with 52.7% being a configured delay and 45.8% being remote inference, summing to 98.4%). Alert transmission took 0.21 ms (0.0013% of cycle time), while delivery to the command dashboard over the persistent connection took a median of 0.71 ms.',
