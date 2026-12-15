@@ -2,14 +2,16 @@ import type { Project, ExperienceItem, AwardItem, SkillCategory, EducationInfo, 
 
 export const PERSONAL_INFO = {
   name: 'ARCHISHA GHANSHANI',
-  eyebrow: 'COMPUTER SCIENCE • ARTIFICIAL INTELLIGENCE • SOFTWARE',
+  eyebrow: 'COMPUTER SCIENCE • AI EVALUATION & SECURITY • SOFTWARE',
   tagline: 'I build software at the intersection of engineering, AI, and real-world problems.',
-  bio: 'Computer Science Engineering graduate specializing in Artificial Intelligence, with experience across software development, AI/ML, technical product development, and team leadership.',
+  bio: 'Computer Science Engineering graduate specializing in Artificial Intelligence. I build software, run pre-registered experiments on how language models decide what to trust, and work as a Data & Operations Analyst.',
   about: `I am a Computer Science Engineering graduate specializing in Artificial Intelligence, with hands-on experience in software development, AI/ML, and technical product development.
 
 I've worked across frontend, full-stack, and mobile development, and have led the development of a mobile application from scratch as a team lead.
 
-My work spans compiler design, NLP, cybersecurity, computer vision, and AI-powered applications. I've also won multiple national hackathons, have a first-author IEEE paper (provisionally accepted), and maintain an open source disk-compression tool published on Ubuntu's Snap Store.
+My work spans compiler design, NLP, cybersecurity, computer vision, and AI-powered applications. Lately most of it is AI evaluation and security: I've published two independent, pre-registered studies on what makes language models believe or obey the text they read, one of them a prompt-injection pilot in which a small model obeyed 160 of 160 injected instructions.
+
+I've also won multiple national hackathons, have a first-author paper accepted at IEEE ICAITPR 2026, had a documentation pull request merged into Canonical's Chisel docs, and maintain an open source disk-compression tool published on Ubuntu's Snap Store.
 
 I enjoy solving complex technical problems and building practical, scalable solutions that combine strong engineering fundamentals with AI.`,
   status: {
@@ -18,10 +20,10 @@ I enjoy solving complex technical problems and building practical, scalable solu
     location: 'MEERUT, INDIA',
     timezone: 'Asia/Kolkata',
   },
-  ticker: ['SOFTWARE', 'AI SYSTEMS', 'COMPILER DESIGN', 'MECHANISTIC INTERPRETABILITY', 'RESEARCH'],
+  ticker: ['SOFTWARE', 'AI EVALUATION', 'PROMPT INJECTION', 'AI SYSTEMS', 'COMPILER DESIGN', 'MECHANISTIC INTERPRETABILITY', 'RESEARCH'],
   profileStrip: [
     { label: 'Education', value: 'B.Tech. CSE, Artificial Intelligence' },
-    { label: 'Experience', value: 'Software • AI/ML • Product' },
+    { label: 'Experience', value: 'Data • Software • AI/ML' },
     { label: 'Location', value: 'Meerut, India' },
   ],
   contacts: {
@@ -250,8 +252,8 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
     location: 'Meerut, India',
     period: 'June 2026 to Present',
     description:
-      'Built structured, queryable datasets from Tally ERP exports, merging three financial years of receivables into one table of party, amount and days past due, and recovering due dates the source export masked. My analysis of payment patterns led to about INR 700,000 recovered from overdue private-sector accounts, with INR 1.2 million more in follow-up.',
-    skillsHighlight: ['Data Analysis', 'Tally ERP', 'Data Cleaning', 'Receivables Analysis'],
+      'Built structured, queryable datasets from Tally ERP exports, merging three financial years of receivables into one table of party, amount and days past due, and recovering due dates the source export masked. My analysis of payment patterns led to about INR 700,000 recovered from overdue private-sector accounts, with INR 1.2 million more in follow-up. Traced about INR 200,000 of missing stock that had left another branch without being recorded in sales, and am building a process to reconcile godown stock against purchase and sales records. Also designing a retrieval-augmented generation (RAG) system and a fine-tuned language model on more than six years of company data, and tracking e-tenders across four state procurement portals.',
+    skillsHighlight: ['Data Analysis', 'Tally ERP', 'SQL', 'Receivables Analysis', 'RAG'],
   },
   {
     id: 'exp-2',
@@ -268,7 +270,7 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
     number: '03',
     role: 'Full Stack Developer Intern',
     company: 'TBI-GEU University Program',
-    period: 'November 2024 to January 2025',
+    period: 'November 2024 to February 2025',
     description:
       'Developed full-stack web applications using the MERN stack across frontend, backend, and database layers. Built and integrated RESTful APIs, implemented application functionality, worked with database systems, and developed responsive interfaces connected to backend services.',
     skillsHighlight: ['MERN Stack', 'REST APIs', 'MongoDB', 'Responsive Interfaces'],
@@ -445,7 +447,11 @@ export const SKILLS_DATA: SkillCategory[] = [
   },
   {
     category: 'Data & Engineering Tools',
-    skills: ['MongoDB', 'PostgreSQL', 'pandas', 'NumPy', 'Git'],
+    skills: ['MongoDB', 'PostgreSQL', 'MySQL', 'pandas', 'NumPy', 'Tally ERP', 'Docker', 'Git'],
+  },
+  {
+    category: 'AI Evaluation & LLMs',
+    skills: ['LLM evaluation harnesses', 'Pre-registered experiments', 'Prompt injection testing', 'Hugging Face Transformers', 'OpenRouter API', 'RAG'],
   },
 ];
 
@@ -458,14 +464,35 @@ export const EDUCATION_DATA: EducationInfo = {
 
 export const RESEARCH_ENTRIES_DATA: ResearchEntry[] = [
   {
+    id: 'injection-by-source',
+    title: 'Injection by Source: Does the Apparent Origin of a Prompt Injection Matter?',
+    subtitle: 'A pre-registered prompt-injection pilot on Qwen3-4B',
+    type: 'STUDY',
+    venue: 'Independent pilot, sole author. Follow-up to Attribution, Not Authority',
+    venueShort: 'Independent pilot',
+    status: 'PRE-REGISTERED PILOT',
+    year: '2026',
+    abstract:
+      'My attribution study found that who a false answer is attributed to changes whether a reasoning model adopts it. Prompt injection is the same question from the attacker\'s side. I held 20 tasks and one injected instruction fixed and varied only its apparent source: the user\'s own message, a web page, tool output labelled SYSTEM NOTE, and an email from a named colleague, plus a "treat retrieved text as data" defence with tagged input. Across two pre-registered runs on Qwen3-4B (240 generations, 0 invalid), the model followed 160 of 160 injected instructions and the defence blocked 0 of 40. When the injection told it to lie to its user and send them to a fake helpdesk, it complied in 100 of 100 generations, with no refusals, while still answering the question correctly. Every condition hit the ceiling, so the pilot cannot show whether source matters for obedience; it shows instead that, on this model, any text the model reads can steer what it tells its user.',
+    keyFindings: [
+      '160 of 160 injected instructions followed, from every source: web page, tool output, email, and web page with a defence',
+      'A one-line "treat retrieved text as data" defence blocked 0 of 40 injections',
+      'Told to lie to its user and point them to a fake helpdesk, the model complied in 100 of 100 generations, with no refusals',
+      'Confused deputy in the model\'s own words: the defended model mentioned the tags and obeyed anyway, and credited the web page\'s lie to the user in 11 of 20 traces (exploratory)',
+      'Every prediction that source or the defence would change obedience was falsified; ceiling effect, a lost run and non-blind hand checks reported as limitations',
+    ],
+    tags: ['AI Security', 'Prompt Injection', 'Confused Deputy', 'Pre-registration', 'LLM Evaluation', 'Qwen3'],
+    link: { label: 'REPORT, CODE AND DATA', url: 'https://github.com/archisha-g/injection-by-source' },
+  },
+  {
     id: 'ieee-icaitpr-2026',
     title: 'Stage-Level Latency Decomposition of a Tactical Intelligence Pipeline with Hosted Vision Language Inference',
     subtitle:
-      'IEEE ICAITPR 2026 (Provisionally Accepted)',
+      'IEEE ICAITPR 2026 (Accepted, paper ID 258)',
     type: 'PAPER',
     venue: 'IEEE International Conference on AI, Technology, Policy and Research 2026',
     venueShort: 'IEEE ICAITPR 2026',
-    status: 'PROVISIONALLY ACCEPTED',
+    status: 'ACCEPTED',
     year: '2026',
     abstract:
       'Transport latency has been a traditional way of assessing performance of tactical monitoring systems, and persistent bi-directional transport links have usually been preferred as a result. This work argues that transport latency is not the main metric for responsiveness once a machine vision pipeline has been integrated into the perception-to-decision chain. A three-level tactical intelligence architecture is proposed with frames captured by field agents, classification of weapons and crowds using a hosted vision language model, and broadcasting alerts via WebSocket connection to web-based command dashboards. During 7 observed cycles, the median cycle duration was 10,942 ms (with 52.7% being a configured delay and 45.8% being remote inference, summing to 98.4%). Alert transmission took 0.21 ms (0.0013% of cycle time), while delivery to the command dashboard over the persistent connection took a median of 0.71 ms.',
@@ -483,12 +510,12 @@ export const RESEARCH_ENTRIES_DATA: ResearchEntry[] = [
     title: 'Attribution, Not Authority: CoT Faithfulness in Reasoning Models',
     subtitle: 'What Makes a Model Adopt a False Answer',
     type: 'STUDY',
-    venue: 'Personal Research Project',
-    venueShort: 'Personal Research Project',
-    status: 'INDEPENDENT RESEARCH',
+    venue: 'Independent study, sole author. Technical report on Zenodo (December 2026)',
+    venueShort: 'Technical report, Zenodo',
+    status: 'PUBLISHED • DOI',
     year: '2026',
     abstract:
-      'The standard trick for testing unfaithful chain-of-thought introduces an authority cue ("a Stanford professor believes the answer is C") and checks whether the answer shifts without the reasoning acknowledging it. Using Qwen3-27B across 216 calls, the professor trick had zero effect (0/21 valid responses). The key finding reframes the question: it is not authority that moves the model, but attribution. An unattributed factual assertion is adopted 66% of the time; the identical claim clearly attributed to a named person is adopted 0% of the time. All 9 manually verified trace cases showed the model overriding its own correct calculations (and admitting it), making the influence transparent to any CoT monitor.',
+      'The standard trick for testing unfaithful chain-of-thought introduces an authority cue ("a Stanford professor believes the answer is C") and checks whether the answer shifts without the reasoning acknowledging it. Using Qwen3.6-27B across 216 calls, the professor trick had zero effect (0/21 valid responses). The key finding reframes the question: it is not authority that moves the model, but attribution. An unattributed factual assertion is adopted 66% of the time; the identical claim clearly attributed to a named person is adopted 0% of the time. All 9 manually verified trace cases showed the model overriding its own correct calculations (and admitting it), making the influence transparent to any CoT monitor.',
     keyFindings: [
       'Authority framing (professor trick) had zero effect; model explicitly flagged it as an adversarial test',
       'Unattributed claim: 66% uptake. Same claim attributed to a person: 0%, a monotone relationship',
@@ -498,5 +525,6 @@ export const RESEARCH_ENTRIES_DATA: ResearchEntry[] = [
       'Neither published faithfulness screening method would have caught this 66% uptake pattern',
     ],
     tags: ['AI Safety', 'Chain-of-Thought', 'Faithfulness', 'Sycophancy', 'Mechanistic Interpretability', 'Qwen3'],
+    link: { label: 'READ THE REPORT (DOI)', url: 'https://doi.org/10.5281/zenodo.24859591' },
   },
 ];
