@@ -20,7 +20,7 @@ This portfolio communicates **quiet confidence, technical depth, and elegance**.
 | **About** | Personal narrative and engineering philosophy |
 | **Experience** | Timeline of professional roles |
 | **Projects** | Featured systems (NeuroScript, Sentinel AI) + compact project grid |
-| **Research** | Currently exploring: *Mechanistic Interpretability* (IN PROGRESS) |
+| **Research** | Injection by Source (prompt-injection pilot), Attribution, Not Authority (technical report, DOI), IEEE ICAITPR 2026 paper; currently exploring *Mechanistic Interpretability* |
 | **Skills** | Categorised technical skill index |
 | **Recognition** | Awards, hackathon wins, publications — with archival photo proofs |
 | **Education** | Academic background |
